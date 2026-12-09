@@ -25,7 +25,10 @@ SECRET_KEY = 'django-insecure-ipengr6ziuh2l-f@nv_9&_pjwvz=wm1dre8(0(2a9(xziz%i1#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['benicepos.pythonanywhere.com', '127.0.0.1', 'localhost']
+
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Application definition
@@ -37,7 +40,19 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # Third-party
+    'rest_framework',
+    'corsheaders',
+    # Local apps
+    'core',
+    'users',
+    'pos',
+    'cyber',
+    'inventory',
+    'finance',
 ]
+
+AUTH_USER_MODEL = 'users.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -125,3 +140,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+LOGIN_URL = "/admin/login/"
+LOGIN_REDIRECT_URL = "/pos/"
